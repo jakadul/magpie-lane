@@ -9,7 +9,7 @@ export function drawTitleCard(g, state, t) {
   g.drawImage(backdropFor('quay', state.seed), 0, 0);
   g.fillStyle = vgrad(g, 0, H, ['rgba(14,8,22,0.85)', 'rgba(14,8,22,0.35)', 'rgba(14,8,22,0.9)']);
   g.fillRect(0, 0, W, H);
-  drawMags(g, 820, 560, 2.2, -1, 0, t, false);
+  drawMags(g, 900, 560, 2.0, -1, 0, t, false);
   g.textAlign = 'left';
   g.font = font(80, 'bold', SERIF);
   g.fillStyle = '#f4e6c8';
@@ -27,12 +27,12 @@ export function drawTitleCard(g, state, t) {
   pitch.forEach((l, i) => g.fillText(l, 64, 262 + i * 26));
   g.font = font(14, 'bold');
   g.fillStyle = '#c9a24a';
-  g.fillText('4 PLACES  ·  4 TOWNSFOLK WHO REMEMBER  ·  8 THINGS TO TAKE, OR NOT  ·  1 LAST FERRY', 64, 368);
+  g.fillText('6 PLACES  ·  6 TOWNSFOLK WHO REMEMBER  ·  11 THINGS TO TAKE, OR NOT  ·  1 GULL  ·  5 ENDINGS', 64, 368);
   fillRound(g, 64, 400, 230, 48, 24, '#f4d27a');
   g.fillStyle = '#1a1020';
   g.font = font(19, 'bold');
   g.fillText('Click to begin', 104, 431);
   g.font = font(13, 'bold');
   g.fillStyle = 'rgba(244,230,200,0.75)';
-  g.fillText('Click: walk, take, talk, use   ·   Right-click: look   ·   Tab: show hotspots   ·   L: who remembers what', 64, 488);
+  g.fillText('Click: walk, take, talk, use   ·   Right-click: look   ·   Tab: hotspots   ·   L: journal   ·   M: map   ·   H: hint', 64, 488);
 }

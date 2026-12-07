@@ -11,7 +11,10 @@ import { drawToasts } from '../ui/toast-ribbons.js';
 import { drawTopHud } from '../ui/top-hud.js';
 import { drawDialogueBox } from '../ui/dialogue-box.js';
 import { drawInventoryStrip } from '../inventory/inventory-strip.js';
-import { drawMissingBoard } from '../ui/missing-board.js';
+import { drawStripButtons } from '../ui/strip-buttons.js';
+import { drawStatsBar } from '../ui/stats-bar.js';
+import { drawMemoryPanel } from '../ui/memory-panel.js';
+import { drawMapScreen } from '../ui/map-screen.js';
 import { drawLedger } from '../ui/ledger-screen.js';
 import { drawTitleCard } from '../ui/title-card.js';
 import { drawEpilogue } from '../ui/end-epilogue.js';
@@ -46,14 +49,18 @@ export function renderFrame(g, state) {
     g.fillRect(SCENE.x, SCENE.y, SCENE.w, SCENE.h);
   }
   g.restore();
+  if (state.mode === 'play') drawMemoryPanel(g, state);
   drawToasts(g, state);
   drawTopHud(g, state);
+  drawStatsBar(g, state);
   drawDialogueBox(g, state, t);
   drawInventoryStrip(g, state);
-  drawMissingBoard(g, state);
+  drawStripButtons(g, state);
+  const overlay = state.mode === 'ledger' || state.mode === 'map';
   if (state.mode === 'ledger') drawLedger(g, state, t);
+  else if (state.mode === 'map') drawMapScreen(g, state, t);
   else drawHoverLabel(g, state, intent);
-  drawCursor(g, state, state.mode === 'ledger' ? { kind: 'point' } : intent);
+  drawCursor(g, state, overlay ? { kind: 'point' } : intent);
 }
 
 function outlineHotspot(g, hs, t) {

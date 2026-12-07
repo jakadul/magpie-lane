@@ -72,6 +72,37 @@ export function drawItemIcon(g, id, x, y, w, h, tint = null) {
       g.lineWidth = 3; g.strokeStyle = c('#7a3a1a');
       g.beginPath(); g.arc(cx, cy - h * 0.14, w * 0.2, Math.PI, Math.PI * 2); g.stroke();
       break;
+    case 'letter':
+      fillRound(g, x + w * 0.1, y + h * 0.24, w * 0.8, h * 0.54, 3, c('#efe2c4'));
+      poly(g, [x + w * 0.1, y + h * 0.26, cx, cy + h * 0.06, x + w * 0.9, y + h * 0.26], c('#d8c8a4'));
+      if (!tint) oval(g, cx, cy + h * 0.05, s * 0.1, s * 0.1, '#b8402e');
+      break;
+    case 'button':
+      oval(g, cx, cy, s * 0.3, s * 0.3, c('#c9a24a'));
+      oval(g, cx, cy, s * 0.22, s * 0.22, c('#e0bc5a'));
+      if (!tint) for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) oval(g, cx + dx * s * 0.07, cy + dy * s * 0.07, s * 0.035, s * 0.035, '#6a4a1a');
+      break;
+    case 'seal':
+      fillRound(g, cx - s * 0.1, y + h * 0.08, s * 0.2, h * 0.5, 4, c('#6a4428'));
+      fillRound(g, cx - s * 0.28, y + h * 0.56, s * 0.56, h * 0.26, 4, c('#c9a24a'));
+      if (!tint) {
+        line(g, cx, y + h * 0.6, cx, y + h * 0.78, 2, '#6a4a1a');
+        line(g, cx - s * 0.1, y + h * 0.66, cx + s * 0.1, y + h * 0.66, 2, '#6a4a1a');
+      }
+      break;
+    case 'thimble':
+      poly(g, [cx - s * 0.24, cy + s * 0.3, cx - s * 0.18, cy - s * 0.24, cx + s * 0.18, cy - s * 0.24, cx + s * 0.24, cy + s * 0.3], c('#c8ccd8'));
+      oval(g, cx, cy - s * 0.24, s * 0.18, s * 0.07, c('#e8ecf4'));
+      if (!tint) for (let k = 0; k < 4; k++) line(g, cx - s * 0.18, cy - s * 0.1 + k * s * 0.1, cx + s * 0.18, cy - s * 0.1 + k * s * 0.1, 1, 'rgba(90,90,110,0.6)');
+      break;
+    case 'tidebook':
+      fillRound(g, x + w * 0.14, y + h * 0.16, w * 0.72, h * 0.7, 3, c('#2a4a6a'));
+      fillRound(g, x + w * 0.2, y + h * 0.2, w * 0.6, h * 0.62, 2, c('#3a5e86'));
+      if (!tint) {
+        g.lineWidth = 2; g.strokeStyle = '#e8d8a8';
+        g.beginPath(); g.moveTo(x + w * 0.28, cy); g.quadraticCurveTo(cx, cy - h * 0.18, x + w * 0.72, cy); g.stroke();
+      }
+      break;
     default:
       oval(g, cx, cy, s * 0.3, s * 0.3, c('#999'));
   }

@@ -28,7 +28,7 @@ function wrenOpener(state, first) {
 
 function wrenChoices(state) {
   return [
-    { label: 'Ask to borrow the winding key', run: askForKey },
+    { label: 'Ask to borrow the winding key', note: 'lent, back by nine', run: askForKey },
     { label: 'Ask about the stuck clock', run: (s) => say(s, 'wren', "Something's jammed in the works. Something soft: it went 'clonk', not 'clank'. Ask the bell-boy.") },
     leaveChoice(),
   ];

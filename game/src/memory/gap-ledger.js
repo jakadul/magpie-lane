@@ -30,6 +30,8 @@ export function missingList(state) {
     const s = state.items[id];
     let how = 'you took it';
     if (s.where === 'clock') how = 'since Tuesday';
+    else if (s.where === 'nest') how = 'since Monday';
+    else if (s.where === 'gull') how = 'the gull has it';
     else if (s.where === 'used') how = 'used up';
     return { id, owner: ITEMS[id].owner, how, lent: false };
   });

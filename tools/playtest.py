@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 STEPS = [
-    ('talk', 'npc-odo'), ('choice', 4),
+    ('talk', 'npc-odo'), ('choice', 99),
     ('click', 'item-specs'),
     ('click', 'west'),
     ('give', 'specs', 'npc-wren'),
@@ -24,7 +24,14 @@ STEPS = [
     ('click', 'east'),
     ('click', 'door'),
     ('give', 'ladle', 'npc-hessa'), ('choice', 2),
+    ('click', 'loftstair'),
+    ('talk', 'npc-tamsin'), ('choice', 99),
+    ('use', 'button', 'gull'),
+    ('click', 'down'),
     ('click', 'door'),
+    ('click', 'officedoor'),
+    ('give', 'seal', 'npc-bram'), ('choice', 1),
+    ('click', 'toquay'),
     ('use', 'oil', 'lantern'),
     ('click', 'plank'),
 ]
@@ -119,7 +126,7 @@ def run(pg, step):
         idx = pg.evaluate(f'window.magpie.game.state.bag.indexOf("{item}")')
         if idx < 0:
             raise SystemExit(f'{item} not in satchel')
-        pg.mouse.click(92 + idx * 70 + 31, 569 + 31)
+        pg.mouse.click(86 + idx * 68 + 31, 570 + 31)
         x, y = centre(pg, target)
         pg.mouse.click(x, y)
         settle(pg)

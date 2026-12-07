@@ -1,8 +1,9 @@
 import { advance, choose, choicesShowing } from '../dialogue/dialogue-runner.js';
 import { selectItem } from '../inventory/satchel.js';
-import { startEvening } from './pointer-input.js';
+import { startEvening, pressButton } from './pointer-input.js';
+import { STRIP_BUTTONS } from '../ui/strip-buttons.js';
 
-// Keyboard: Tab shows every hotspot while held, L opens the memory ledger, 1-6 pick a choice or a satchel item,
+// Keyboard: Tab shows every hotspot while held, L/J opens the memory journal, M the map, H a hint, 1-6 pick a choice or a satchel item,
 // Space/Enter read on, Esc puts things away.
 export function bindKeys(game) {
   window.addEventListener('keydown', (e) => {
@@ -10,13 +11,10 @@ export function bindKeys(game) {
     if (e.key === 'Tab') { e.preventDefault(); s.reveal = true; return; }
     if (s.mode === 'title' && (e.key === 'Enter' || e.key === ' ')) return startEvening(s);
     if (s.mode === 'end' && (e.key === 'Enter' || e.key === ' ' || e.key === 'r')) return game.restart();
-    if (e.key === 'l' || e.key === 'L') {
-      if (s.mode === 'play') s.mode = 'ledger';
-      else if (s.mode === 'ledger') s.mode = 'play';
-      return;
-    }
+    const btn = STRIP_BUTTONS.find((b) => b.key === e.key.toUpperCase() || (b.id === 'journal' && e.key.toUpperCase() === 'J'));
+    if (btn && (s.mode === 'play' || s.mode === 'ledger' || s.mode === 'map') && !s.end) return pressButton(s, btn);
     if (e.key === 'Escape') {
-      if (s.mode === 'ledger') s.mode = 'play';
+      if (s.mode === 'ledger' || s.mode === 'map') s.mode = 'play';
       else if (s.dialogue) s.dialogue = null;
       else s.selected = null;
       return;

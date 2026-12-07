@@ -15,6 +15,11 @@ const WEIGHT = {
   'saw-free': 1,
   'lit-lantern': 1,
   boarded: 1,
+  'traded-own': 2,
+  'fed-gull': -3,
+  sealed: 1,
+  'told-truth': 1,
+  blamed: -2,
 };
 
 export function trustOf(state, who) {

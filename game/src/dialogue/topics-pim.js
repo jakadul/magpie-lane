@@ -22,7 +22,7 @@ function pimOpener(state, confessed) {
 function pimChoices(state) {
   const list = [{ label: 'Ask how to open the clock', run: (s) => say(s, 'pim', "Wren's brass key opens the case. She never lends it. Not to anyone. Unless she likes you.") }];
   if (!recalls(state, 'pim', 'promised')) {
-    list.push({ label: 'Promise to keep his secret', run: (s) => { remember(s, 'pim', { type: 'promised' }); say(s, 'pim', "You won't tell? Swear on your feathers? Then I'll remember you kindly."); } });
+    list.push({ label: 'Promise to keep his secret', note: 'Pim will remember', run: (s) => { remember(s, 'pim', { type: 'promised' }); say(s, 'pim', "You won't tell? Swear on your feathers? Then I'll remember you kindly."); } });
   }
   list.push(leaveChoice());
   return list;

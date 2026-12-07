@@ -23,6 +23,7 @@ export const kitchen = {
     door(g);
     plankWall(g, 0, 412, 1024, 88, rng, '#4a2e1e', '#24160e');
     table(g);
+    loftStair(g);
   },
   drawLive(g, state, t) {
     const f = 0.8 + Math.sin(t * 11) * 0.08 + Math.sin(t * 5.3) * 0.06;
@@ -36,6 +37,7 @@ export const kitchen = {
       { id: 'window', kind: 'thing', label: 'Kitchen window', rect: [86, 86, 110, 126], walk: { x: 140, y: 456 }, look: "Dusk on the harbour. Odo's ferry is still a dark shape by the quay." },
       { id: 'pans', kind: 'thing', label: 'Copper pans', rect: [490, 110, 170, 110], walk: { x: 560, y: 456 }, look: 'Pans for everything. Ladle for nothing.' },
       { id: 'shelf', kind: 'thing', label: 'Pantry shelf', rect: [170, 280, 210, 24], walk: { x: 270, y: 460 }, look: 'Pickles, flour, salt, and one jar of lamp oil.' },
+      { id: 'loftstair', kind: 'exit', label: '← Up to the net loft', rect: [0, 200, 74, 290], walk: { x: 44, y: 474 }, to: 'loft', entry: 900 },
       { id: 'door', kind: 'exit', label: 'Down to the quay →', rect: [930, 200, 86, 250], walk: { x: 954, y: 474 }, to: 'quay', entry: 396 },
     ];
   },
@@ -129,4 +131,16 @@ function teapot(g, x, y) {
   g.stroke();
   oval(g, x, y - 29, 8, 3, '#5a2e1a');
   oval(g, x, y - 32, 3, 3, '#5a2e1a');
+}
+
+// The steep stair up to Tamsin's loft, behind the kitchen's west wall.
+function loftStair(g) {
+  g.fillStyle = 'rgba(14,8,6,0.75)';
+  g.fillRect(0, 196, 70, 304);
+  for (let k = 0; k < 8; k++) {
+    const y = 486 - k * 36;
+    fillRound(g, 0, y, 62 - k * 3, 10, 2, '#6a4428');
+    rimEdge(g, 0, y, 62 - k * 3, y, 1.5, 0.35);
+  }
+  line(g, 70, 196, 70, 500, 6, '#3a2416');
 }

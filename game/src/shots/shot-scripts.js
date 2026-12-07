@@ -1,6 +1,9 @@
 import { createGameState } from '../state/game-state.js';
 import { takeItem } from '../verbs/act-take.js';
-import { goScene } from '../verbs/act-exit.js';
+import { goScene as walkThrough } from '../verbs/act-exit.js';
+import { hotspotsFor } from '../scenes/scene-hotspots.js';
+import { lookAt } from '../verbs/act-look.js';
+import { markRead } from '../state/progress-tally.js';
 import { choose } from '../dialogue/dialogue-runner.js';
 import { talkOdo } from '../dialogue/topics-odo.js';
 import { talkWren, giveWren } from '../dialogue/topics-wren.js';
@@ -9,6 +12,20 @@ import { giveHessa } from '../dialogue/topics-hessa.js';
 import { openClockCase } from '../story/clock-case.js';
 import { lightLantern } from '../story/lantern-oil.js';
 import { tryBoarding } from '../story/ferry-boarding.js';
+import { offerToGull } from '../story/gull-trade.js';
+import { giveBram, talkBram } from '../dialogue/topics-bram.js';
+import { talkTamsin } from '../dialogue/topics-tamsin.js';
+
+// On arrival the scripted courier looks round the room first, as a player does: every look is the real look verb.
+function goScene(s, to, entry) {
+  walkThrough(s, to, entry);
+  for (const hs of hotspotsFor(s)) {
+    if (hs.kind !== 'thing' && hs.kind !== 'item') continue;
+    lookAt(s, hs);
+    markRead(s, hs.id);
+  }
+  s.dialogue = null;
+}
 
 // Screenshots are real states of the game, reached by playing the evening with the same functions a click calls.
 function at(s, x, face = 1) {
@@ -74,10 +91,27 @@ function lightFingered(seed) {
   at(s, 500);
   giveHessa(s, 'ladle');
   choose(s, 1);
-  goScene(s, 'quay', 396);
+  sealRun(s);
   at(s, 560);
   lightLantern(s);
   s.dialogue = null;
+  return s;
+}
+
+// Up to the loft, pay Captain Grey with Mags's own button, and carry Bram's seal home to the harbour office.
+function sealRun(s) {
+  goScene(s, 'loft', 900);
+  at(s, 760);
+  offerToGull(s, 'button');
+  s.dialogue = null;
+  goScene(s, 'kitchen', 80);
+  goScene(s, 'quay', 396);
+  goScene(s, 'office', 880);
+  at(s, 600);
+  giveBram(s, 'seal');
+  choose(s, 0);
+  s.dialogue = null;
+  goScene(s, 'quay', 292);
   return s;
 }
 
@@ -121,7 +155,7 @@ const SHOTS = {
   end(seed) {
     const s = toKitchen(seed);
     choose(s, 1);
-    goScene(s, 'quay', 396);
+    sealRun(s);
     goScene(s, 'shop', 880);
     giveWren(s, 'key');
     goScene(s, 'quay', 110);
@@ -129,6 +163,29 @@ const SHOTS = {
     tryBoarding(s);
     s.mode = 'end';
     s.mouse = { x: 1010, y: 628 };
+    return s;
+  },
+  loft(seed) {
+    const s = quayStart(seed);
+    goScene(s, 'kitchen', 880);
+    goScene(s, 'loft', 900);
+    at(s, 760, -1);
+    talkTamsin(s);
+    s.mouse = { x: 820, y: 140 };
+    return s;
+  },
+  office(seed) {
+    const s = quayStart(seed);
+    goScene(s, 'office', 880);
+    at(s, 560, 1);
+    talkBram(s);
+    s.mouse = { x: 470, y: 372 };
+    return s;
+  },
+  map(seed) {
+    const s = lightFingered(seed);
+    s.mode = 'map';
+    s.mouse = { x: 620, y: 230 };
     return s;
   },
   title(seed) {

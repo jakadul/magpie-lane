@@ -27,6 +27,7 @@ export const quay = {
     g.fillStyle = vgrad(g, 412, 500, ['rgba(255,190,140,0.25)', 'rgba(20,10,30,0.35)']);
     g.fillRect(0, 412, 1024, 88);
     line(g, 0, 413, 1024, 413, 3, '#c79a7a');
+    officeDoor(g);
     netCrate(g);
     barrels(g);
     bollard(g, 488, 446, 640, 352);
@@ -55,6 +56,7 @@ export const quay = {
         onItem: (s, id) => { if (id !== 'oil') return false; lightLantern(s); return true; },
       },
       { id: 'plank', kind: 'thing', label: 'Gangplank', verbLabel: 'Board the ferry', rect: [672, 346, 66, 92], walk: { x: 700, y: 452 }, look: 'Up the gangplank, if Odo allows it.', operate: (s) => tryBoarding(s) },
+      { id: 'officedoor', kind: 'exit', label: 'Harbour office', rect: [268, 334, 46, 78], walk: { x: 292, y: 456 }, to: 'office', entry: 880 },
       { id: 'door', kind: 'exit', label: 'Tea kitchen door', rect: [364, 312, 62, 92], walk: { x: 396, y: 452 }, to: 'kitchen', entry: 880 },
       { id: 'west', kind: 'exit', label: "← Wren's clock shop", rect: [0, 300, 64, 200], walk: { x: 70, y: 474 }, to: 'shop', entry: 880 },
     ];
@@ -72,6 +74,20 @@ function teaHouse(g) {
   g.font = 'bold 13px Georgia, serif';
   g.textAlign = 'center';
   g.fillText('TEA', 396, 310);
+}
+
+// Bram's door between the crates and the tea house, with its brass anchor plate.
+function officeDoor(g) {
+  fillRound(g, 264, 330, 54, 84, 4, '#1e1620');
+  fillRound(g, 270, 338, 42, 76, 3, '#3a4a62');
+  line(g, 291, 340, 291, 412, 2, 'rgba(10,10,20,0.5)');
+  oval(g, 304, 378, 3, 3, '#e0bc5a');
+  fillRound(g, 262, 312, 58, 16, 3, '#2a3a52');
+  g.fillStyle = '#e8d8a8';
+  g.font = 'bold 9px Georgia, serif';
+  g.textAlign = 'center';
+  g.fillText('HARBOUR', 291, 324);
+  lightPool(g, 291, 330, 40, '#ffb050', 0.3);
 }
 
 function netCrate(g) {

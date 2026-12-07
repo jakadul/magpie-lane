@@ -8,7 +8,7 @@ import { fillRound, vgrad } from '../paint/brush-kit.js';
 
 // The satchel strip: big readable objects, each tagged with whose it really is.
 export function slotRect(i) {
-  return { x: 92 + i * 70, y: STRIP.y + 7, w: 62, h: 62 };
+  return { x: 86 + i * 68, y: STRIP.y + 8, w: 62, h: 62 };
 }
 
 export function drawInventoryStrip(g, state) {

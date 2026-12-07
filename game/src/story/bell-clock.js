@@ -4,7 +4,7 @@ import { departAtNinth } from './ferry-departure.js';
 
 // The tower clock has been stuck at eight since Tuesday. Free its works and it runs again:
 // from then on every act Mags makes brings the ninth bell, and the last ferry, one step closer.
-export const ACTS_AFTER_UNJAM = 5;
+export const ACTS_AFTER_UNJAM = 8;
 
 export function startClock(state) {
   const c = state.clock;

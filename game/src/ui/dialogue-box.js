@@ -51,8 +51,14 @@ export function choiceChipRects(g, state) {
   let x = 14;
   for (let i = 0; i < d.choices.length; i++) {
     const text = `${i + 1}  ${d.choices[i].label}`;
-    const w = g.measureText(text).width + 26;
-    rects.push({ x, y: TALK.y - 38, w, h: 30, text, i });
+    const note = d.choices[i].note || '';
+    g.font = font(14, 'bold');
+    let w = g.measureText(text).width + 26;
+    if (note) {
+      g.font = font(12, 'italic');
+      w += g.measureText(`· ${note}`).width + 8;
+    }
+    rects.push({ x, y: TALK.y - 38, w, h: 30, text, note, i });
     x += w + 8;
   }
   return rects;
@@ -70,5 +76,11 @@ function drawChoiceChips(g, state) {
     g.textAlign = 'left';
     g.font = font(14, 'bold');
     g.fillText(r.text, r.x + 13, r.y + 20);
+    if (r.note) {
+      const tw = g.measureText(r.text).width;
+      g.font = font(12, 'italic');
+      g.fillStyle = on ? '#6a2a1a' : '#ffb88a';
+      g.fillText(`· ${r.note}`, r.x + 21 + tw, r.y + 20);
+    }
   }
 }

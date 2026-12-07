@@ -19,15 +19,15 @@ export function drawToasts(g, state) {
     g.globalAlpha = Math.max(0, Math.min(1, fade));
     g.font = font(14, 'bold');
     const w = g.measureText(t.text).width + 36;
-    const x = 512 - w / 2;
-    const y = 52 + i * 34;
+    const x = 600 - w / 2;
+    const y = 68 + i * 34;
     fillRound(g, x, y, w, 28, 6, bg);
     g.lineWidth = 2;
     g.strokeStyle = 'rgba(255,230,190,0.5)';
     g.stroke();
     g.fillStyle = fg;
     g.textAlign = 'center';
-    g.fillText(t.text, 512, y + 19);
+    g.fillText(t.text, 600, y + 19);
     g.restore();
   });
 }

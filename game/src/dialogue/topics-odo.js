@@ -13,6 +13,7 @@ export function talkOdo(state) {
     say(state, 'odo', [
       'Last ferry to Farrow Isle goes at the ninth bell, courier.',
       "But the tower clock's been stuck at eight since Tuesday, and my lantern's dry.",
+      "And that letter of yours wants Bram's harbour seal, or it doesn't cross.",
     ], odoChoices(state));
     return;
   }
@@ -33,6 +34,7 @@ function odoChoices(state) {
   return [
     { label: 'Ask about the lantern', run: (s) => say(s, 'odo', s.flags.lanternLit ? 'Burning bright. You did that.' : "Hessa keeps lamp oil up in the tea kitchen. She won't part with it for nothing.") },
     { label: 'Ask about the clock', run: (s) => say(s, 'odo', 'Young Pim minds the bell. Wren the clockmaker keeps the only key to the works.') },
+    { label: 'Ask about my letter', run: (s) => say(s, 'odo', s.flags.letterSealed ? 'Anchor in the wax. That will cross.' : "Isle post needs Bram's seal. His office door is by the net crates.") },
     { label: 'Take me across', run: (s) => tryBoarding(s) },
     leaveChoice(),
   ];

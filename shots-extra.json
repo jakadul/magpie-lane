@@ -1,0 +1,22 @@
+[
+  {
+    "name": "loft.jpg",
+    "query": "?shot=loft&seed=7"
+  },
+  {
+    "name": "office.jpg",
+    "query": "?shot=office&seed=7"
+  },
+  {
+    "name": "ledger.jpg",
+    "query": "?shot=ledger&seed=7"
+  },
+  {
+    "name": "title.jpg",
+    "query": "?shot=title&seed=7"
+  },
+  {
+    "name": "map.jpg",
+    "query": "?shot=map&seed=7"
+  }
+]

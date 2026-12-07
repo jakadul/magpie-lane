@@ -43,8 +43,8 @@ export function giveHessa(state, id) {
     countAct(state, "Returned Hessa's ladle", 'give');
     if (state.end) return;
     say(state, 'hessa', 'My ladle! Where on earth was it?', [
-      { label: 'Pim hid it in the clock', run: (s) => afterLadle(s, true) },
-      { label: 'The clock swallowed it', run: (s) => afterLadle(s, false) },
+      { label: 'Pim hid it in the clock', note: 'Pim will remember', run: (s) => afterLadle(s, true) },
+      { label: 'The clock swallowed it', note: "keeps Pim's secret", run: (s) => afterLadle(s, false) },
     ]);
     return;
   }

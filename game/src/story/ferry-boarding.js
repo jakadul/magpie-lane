@@ -6,10 +6,16 @@ import { say } from '../dialogue/dialogue-runner.js';
 import { countAct } from '../state/act-timeline.js';
 import { ringNinth } from './bell-clock.js';
 
-// Odo's three conditions for the last ferry: a lit lantern, a running clock, and nobody in town missing anything.
+// Odo's four conditions for the last ferry: a lit lantern, a sealed letter, a running clock,
+// and nobody in town missing anything.
 export function tryBoarding(state) {
   if (!state.flags.lanternLit) {
     say(state, 'odo', "Not in the dark, magpie. Bring oil for my lantern first.");
+    return false;
+  }
+  if (!state.flags.letterSealed) {
+    remember(state, 'odo', { type: 'refused-post' });
+    say(state, 'odo', "Isle post crosses with Bram's seal on it or not at all. Harbour office, by the net crates.");
     return false;
   }
   const blockers = [...owedItems(state), ...openGaps(state)];

@@ -5,6 +5,7 @@ import { useSelectedOn } from './act-use-item.js';
 import { goScene } from './act-exit.js';
 import { talkTo } from '../dialogue/npc-topics.js';
 import { walkTo } from '../walk/walk-tween.js';
+import { markRead } from '../state/progress-tally.js';
 
 // A click on a hotspot: walk there, turn to face it, then do the verb the cursor promised.
 export function actOn(state, hs, forceVerb) {
@@ -17,6 +18,7 @@ export function actOn(state, hs, forceVerb) {
 }
 
 function perform(state, hs, v) {
+  markRead(state, hs.id);
   if (v === 'exit') return goScene(state, hs.to, hs.entry);
   if (v === 'take') return takeItem(state, hs.item);
   if (v === 'talk') return talkTo(state, hs.npc);

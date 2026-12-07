@@ -1,5 +1,5 @@
 // Mags's satchel: an ordered list of item ids and the one she is holding ready to use.
-export const SATCHEL_SLOTS = 6;
+export const SATCHEL_SLOTS = 8;
 
 export function addToBag(state, id) {
   if (!state.bag.includes(id)) state.bag.push(id);

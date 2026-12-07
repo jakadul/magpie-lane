@@ -6,6 +6,14 @@ export const ITEMS = {
     id: 'bead', name: 'sea-glass bead', short: 'bead', article: 'a sea-glass bead', owner: 'mags', start: 'bag',
     look: 'Green sea-glass from home. Worth exactly one honest apology.',
   },
+  letter: {
+    id: 'letter', name: 'letter for Farrow Isle', short: 'letter', article: 'a letter', owner: 'mags', start: 'bag',
+    look: 'The letter I carry for Farrow Isle. Isle post crosses only with the harbour seal on it.',
+  },
+  button: {
+    id: 'button', name: 'brass coat button', short: 'button', article: 'a brass button', owner: 'mags', start: 'bag',
+    look: 'A brass button off my own coat. Shiny, and mine to give away.',
+  },
   specs: {
     id: 'specs', name: "Wren's spectacles", short: 'spectacles', article: 'her spectacles', owner: 'wren', start: 'home',
     home: { scene: 'quay', x: 168, y: 384, w: 60, h: 26 }, returnTo: 'owner',
@@ -41,12 +49,30 @@ export const ITEMS = {
     home: { scene: 'kitchen', x: 222, y: 230, w: 46, h: 60 }, returnTo: 'home',
     look: 'Amber lamp oil, the last of the jar. Hessa fries supper in it.',
   },
+  seal: {
+    id: 'seal', name: "Bram's harbour seal", short: 'harbour seal', article: 'his harbour seal', owner: 'bram', start: 'nest',
+    home: { scene: 'office', x: 452, y: 352, w: 34, h: 40 }, returnTo: 'home',
+    look: 'A brass seal with an anchor on it. No letter crosses to the Isle without its mark.',
+  },
+  thimble: {
+    id: 'thimble', name: "Tamsin's silver thimble", short: 'thimble', article: 'her silver thimble', owner: 'tamsin', start: 'home',
+    home: { scene: 'loft', x: 392, y: 380, w: 30, h: 30 }, returnTo: 'home',
+    look: "A silver thimble, worn thin by forty years of nets. It shines like a gull's dream.",
+  },
+  tidebook: {
+    id: 'tidebook', name: 'tide book', short: 'tide book', article: 'his tide book', owner: 'bram', start: 'home',
+    home: { scene: 'office', x: 214, y: 230, w: 54, h: 44 }, returnTo: 'home',
+    look: "Bram's tide book: every boat in and out of Saltmarrow, in a square careful hand.",
+  },
   kettle: {
     id: 'kettle', name: 'copper kettle', short: 'kettle', article: 'her copper kettle', owner: 'hessa', start: 'home',
     home: { scene: 'kitchen', x: 716, y: 292, w: 66, h: 50 }, returnTo: 'home',
     look: 'Copper kettle, singing softly. Taking it would only make Hessa sing louder.',
   },
 };
+
+// Things that went missing before the evening began: taking them out of there opens no new gap.
+export const STRAY_PLACES = ['clock', 'nest'];
 
 export const ITEM_IDS = Object.keys(ITEMS);
 

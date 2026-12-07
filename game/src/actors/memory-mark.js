@@ -1,4 +1,4 @@
-import { TOWNSFOLK } from './townsfolk.js';
+import { TOWNSFOLK, FOLK_HEIGHT } from './townsfolk.js';
 import { lastMemory } from '../memory/npc-memory.js';
 import { trustOf } from '../memory/trust-from-memory.js';
 import { fillRound, poly } from '../paint/brush-kit.js';
@@ -9,11 +9,11 @@ export function drawMemoryMark(g, state, id, t) {
   const e = lastMemory(state, id);
   if (!e) return;
   const f = TOWNSFOLK[id];
-  const tall = id === 'pim' ? 116 : id === 'odo' ? 214 : 198;
+  const tall = FOLK_HEIGHT[id] || 198;
   const x = f.x + 8;
   const y = f.y - tall + Math.sin(t * 2.5 + x) * 2;
-  const bad = ['saw-take', 'noticed', 'told-on', 'saw-other-take', 'refused'].includes(e.type);
-  const good = ['returned', 'paid-back', 'kept-secret', 'gave', 'settled', 'lent', 'lit-lantern', 'boarded'].includes(e.type) || trustOf(state, id) >= 3;
+  const bad = ['saw-take', 'noticed', 'told-on', 'saw-other-take', 'refused', 'refused-post', 'blamed', 'fed-gull'].includes(e.type);
+  const good = ['returned', 'paid-back', 'kept-secret', 'gave', 'settled', 'lent', 'lit-lantern', 'boarded', 'traded-own', 'sealed', 'told-truth'].includes(e.type) || trustOf(state, id) >= 3;
   const glyph = bad ? '!' : good ? '♥' : '?';
   const col = bad ? '#c84a36' : good ? '#3a8a6a' : '#5a5470';
   fillRound(g, x - 13, y - 26, 26, 24, 10, '#f4ead6');

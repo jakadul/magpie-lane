@@ -4,6 +4,8 @@ import { drawOdo } from './odo-ferryman.js';
 import { drawWren } from './wren-clockmaker.js';
 import { drawPim } from './pim-bell-boy.js';
 import { drawHessa } from './hessa-cook.js';
+import { drawTamsin } from './tamsin-netmender.js';
+import { drawBram } from './bram-harbourmaster.js';
 import { depthScale } from '../walk/walk-band.js';
 import { sceneOf } from '../scenes/scene-registry.js';
 import { drawMemoryMark } from './memory-mark.js';
@@ -35,4 +37,6 @@ export function drawFolk(g, state, id, t, light) {
   if (id === 'wren') drawWren(g, f.x, f.y, s, face, t, state.items.specs.where === 'owner', side);
   if (id === 'pim') drawPim(g, f.x, f.y, s, face, t, side);
   if (id === 'hessa') drawHessa(g, f.x, f.y, s, face, t, side);
+  if (id === 'tamsin') drawTamsin(g, f.x, f.y, s, face, t, side);
+  if (id === 'bram') drawBram(g, f.x, f.y, s, face, t, side);
 }
