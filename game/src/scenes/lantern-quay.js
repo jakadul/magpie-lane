@@ -49,6 +49,20 @@ export const quay = {
     return [
       { id: 'island', kind: 'thing', label: 'Farrow Isle', rect: [560, 246, 330, 46], walk: { x: 700, y: 452 }, look: 'Farrow Isle. The letter in my satchel is addressed there, and it has to arrive tonight.' },
       { id: 'ferry', kind: 'thing', label: 'The ferry Patience', rect: [640, 120, 350, 230], walk: { x: 800, y: 456 }, look: 'The Patience. Last boat of the evening, sails at the ninth bell.' },
+      {
+        id: 'sky', kind: 'thing', label: 'Gulls over the harbour', rect: [330, 120, 160, 70], walk: { x: 300, y: 462 },
+        look: state.items.seal.where === 'nest'
+          ? 'Gulls riding the evening air. One of them has something shiny that Bram wants back.'
+          : state.items.button.where === 'gull' ? 'Gulls. Somewhere above the kitchen, Captain Grey is admiring my button.' : 'Gulls, and not one of them carrying anything that matters tonight.',
+      },
+      {
+        id: 'barrels', kind: 'thing', label: 'Herring barrels', rect: [30, 396, 110, 64], walk: { x: 110, y: 470 },
+        look: state.flags.lanternLit ? 'Salt herring for the Isle, gold in the lamplight now.' : "Salt herring packed for Farrow Isle. They'll cross tonight even if I don't.",
+      },
+      {
+        id: 'mooring', kind: 'thing', label: 'Mooring bollard', rect: [470, 412, 40, 40], walk: { x: 500, y: 466 },
+        look: state.flags.boarded ? 'Rope slipped. We are away.' : state.flags.lanternLit ? "Odo has loosened the knot. He's ready, if Saltmarrow is." : 'The Patience is tied up in a knot only Odo can untie.',
+      },
       { id: 'crate', kind: 'thing', label: 'Net crate', rect: [150, 404, 100, 48], walk: { x: 200, y: 470 }, look: 'A crate of nets that smell of yesterday.' },
       {
         id: 'lantern', kind: 'thing', label: state.flags.lanternLit ? 'Quay lantern (lit)' : 'Quay lantern (dry)', rect: [532, 204, 56, 66], walk: { x: 560, y: 462 },

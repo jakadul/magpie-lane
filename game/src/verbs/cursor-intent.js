@@ -3,6 +3,7 @@ import { ITEMS } from '../items/item-catalog.js';
 import { pickHotspot } from './hotspot-picker.js';
 import { verbFor } from './smart-verb.js';
 import { slotAt } from '../inventory/inventory-strip.js';
+import { hasChanged } from '../state/re-reads.js';
 
 // What the cursor is over and what a click would do there: the cursor's shape and label come from this.
 export function cursorIntent(state) {
@@ -18,5 +19,6 @@ export function cursorIntent(state) {
   const hs = pickHotspot(state, x, y);
   if (!hs) return { kind: state.selected ? 'use' : 'walk' };
   const v = verbFor(state, hs);
-  return { kind: v.verb, label: v.label, warn: v.warn, hs };
+  const warn = v.warn || (hasChanged(state, hs) ? '✦ changed since you last looked' : undefined);
+  return { kind: v.verb, label: v.label, warn, hs };
 }

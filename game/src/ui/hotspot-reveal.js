@@ -1,5 +1,6 @@
 import { hotspotsFor } from '../scenes/scene-hotspots.js';
 import { verbFor } from '../verbs/smart-verb.js';
+import { hasChanged } from '../state/re-reads.js';
 import { drawVerbGlyph } from '../verbs/cursor-glyphs.js';
 import { font } from './text-kit.js';
 import { fillRound } from '../paint/brush-kit.js';
@@ -26,10 +27,15 @@ export function drawHotspotReveal(g, state, skip = null) {
     g.strokeStyle = '#1a1020';
     g.stroke();
     g.font = font(13, 'bold');
-    const tw = g.measureText(hs.label).width + 34;
+    const label = hasChanged(state, hs) ? `${hs.label} ✦` : hs.label;
+    const tw = g.measureText(label).width + 34;
     let tx = Math.max(6, Math.min(1018 - tw, cx - tw / 2));
-    let ty = cy - 30;
-    for (let tries = 0; tries < 6 && placed.some((r) => overlaps(r, tx, ty, tw, 20)); tries++) ty -= 22;
+    const base = cy - 30;
+    let ty = base;
+    for (const dy of [0, -22, 22, -44, 44, -66, 66]) {
+      ty = base + dy;
+      if (!placed.some((r) => overlaps(r, tx, ty, tw, 20))) break;
+    }
     placed.push({ x: tx, y: ty, w: tw, h: 20 });
     fillRound(g, tx, ty, tw, 20, 10, 'rgba(22,14,30,0.88)');
     g.strokeStyle = col;
@@ -38,7 +44,7 @@ export function drawHotspotReveal(g, state, skip = null) {
     drawVerbGlyph(g, verbFor(state, hs).verb, tx + 13, ty + 10, 0.5);
     g.fillStyle = col;
     g.textAlign = 'left';
-    g.fillText(hs.label, tx + 26, ty + 15);
+    g.fillText(label, tx + 26, ty + 15);
   }
 }
 

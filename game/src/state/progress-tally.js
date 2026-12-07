@@ -26,6 +26,7 @@ export function tally(state) {
     mended,
     endings: ENDINGS.length,
     folk: FOLK_IDS.length,
+    rereads: state.rereads || 0,
   };
 }
 

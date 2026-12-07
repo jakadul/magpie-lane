@@ -31,6 +31,8 @@ export function createGameState(seed = 7) {
     acts: [],
     visited: ['quay'],
     read: [],
+    lastRead: {},
+    rereads: 0,
     hints: 0,
     mouse: { x: 512, y: 300 },
     reveal: false,

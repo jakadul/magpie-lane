@@ -63,9 +63,16 @@ export const tower = {
     const open = !!state.flags.clockOpen;
     return [
       { id: 'window', kind: 'thing', label: 'Arrow-slit window', rect: [470, 80, 34, 130], walk: { x: 486, y: 456 }, look: 'The moon over the harbour. Somewhere down there, the ferry waits.' },
-      { id: 'harbourview', kind: 'thing', label: 'Tower window', rect: [836, 96, 104, 196], walk: { x: 880, y: 470 }, look: 'All of Saltmarrow below, windows lit for supper. The ferry is still at the quay. For now.' },
+      { id: 'harbourview', kind: 'thing', label: 'Tower window', rect: [836, 96, 104, 196], walk: { x: 880, y: 470 }, look: state.flags.lanternLit ? "Saltmarrow below, and Odo's lantern a gold dot on the quay. He'll sail." : 'All of Saltmarrow below, windows lit for supper. The ferry is still at the quay. For now.' },
       { id: 'stair', kind: 'thing', label: 'Spiral stair', rect: [40, 120, 230, 300], walk: { x: 200, y: 470 }, look: 'Up to the bell. Pim says the top is all pigeons and regret.' },
-      { id: 'bell', kind: 'thing', label: 'The great bell', rect: [420, 40, 100, 80], walk: { x: 470, y: 456 }, look: 'Bronze, older than the town. It only rings when the clock says so.' },
+      {
+        id: 'bell', kind: 'thing', label: 'The great bell', rect: [420, 40, 100, 80], walk: { x: 470, y: 456 },
+        look: state.clock.rung ? 'It has spoken. Nine.' : state.clock.running ? `The bell waits. ${state.clock.actsLeft} more acts and it speaks.` : 'Bronze, older than the town. It only rings when the clock says so.',
+      },
+      {
+        id: 'sill', kind: 'thing', label: 'Pigeons on the sill', rect: [836, 270, 104, 30], walk: { x: 880, y: 466 },
+        look: state.memory.pim.some((e) => e.type === 'kept-secret') ? "The pigeons know Pim's secret too, and they're keeping it." : state.memory.pim.some((e) => e.type === 'told-on') ? 'The pigeons have gone quiet. Even they heard Hessa on the stairs.' : 'Two pigeons who have watched Pim nap here every afternoon this week.',
+      },
       { id: 'rope', kind: 'thing', label: 'Bell rope', verbLabel: 'Pull the bell rope', rect: [454, 120, 34, 290], walk: { x: 470, y: 462 }, look: 'A long rope with a striped grip.', operate: (s) => say(s, 'pim', "Don't! It only rings on the clock's say-so. Wren would skin us both.") },
       {
         id: 'case', kind: 'thing', label: open ? 'Clock works (open)' : 'Clock case (locked)', verbLabel: open ? 'Look into the works' : 'Try the clock case',

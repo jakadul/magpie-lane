@@ -44,6 +44,11 @@ export const loft = {
         onItem: (s, id) => offerToGull(s, id),
       },
       { id: 'nets', kind: 'thing', label: 'Drying nets', rect: [380, 50, 360, 70], walk: { x: 520, y: 460 }, look: "Herring nets, drying in swags. Tamsin knows every knot by name." },
+      {
+        id: 'basket', kind: 'thing', label: 'Mending basket', rect: [360, 396, 110, 46], walk: { x: 410, y: 466 },
+        look: state.items.thimble.where === 'gull' ? "Tamsin's basket, with a thimble-shaped hollow in the wool." : state.items.thimble.where === 'bag' ? 'Wool and needles. Something silver used to sit on top.' : 'Wool, needles, and a silver thimble on top where Tamsin can reach it.',
+      },
+      { id: 'hanglamp', kind: 'thing', label: 'Hanging lamp', rect: [540, 100, 40, 44], walk: { x: 560, y: 466 }, look: 'A storm lamp on a chain. Tamsin mends by it and Grey glares at it.' },
       { id: 'floats', kind: 'thing', label: 'Glass floats', rect: [60, 300, 120, 80], walk: { x: 140, y: 462 }, look: 'Green glass floats, each one a little sea in a bottle.' },
       { id: 'loftwindow', kind: 'thing', label: 'Loft window', rect: [210, 112, 96, 170], walk: { x: 260, y: 462 }, look: 'The whole harbour below. The Patience is still at the quay.' },
       { id: 'down', kind: 'exit', label: 'Down to the kitchen →', rect: [962, 180, 62, 300], walk: { x: 950, y: 474 }, to: 'kitchen', entry: 80 },

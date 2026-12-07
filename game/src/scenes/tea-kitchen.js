@@ -31,11 +31,15 @@ export const kitchen = {
     lightPool(g, 790, 390, 280, '#ff8a3a', 0.55 * f);
     for (let i = 0; i < 3; i++) oval(g, 750 + i * 14 + Math.sin(t * 2 + i) * 4, 270 - ((t * 30 + i * 20) % 60), 6, 4, 'rgba(240,230,220,0.25)');
   },
-  things() {
+  things(state) {
     return [
-      { id: 'stove', kind: 'thing', label: 'Iron stove', rect: [680, 230, 220, 210], walk: { x: 700, y: 466 }, look: 'Supper simmering, with nothing long enough to stir it.' },
+      {
+        id: 'stove', kind: 'thing', label: 'Iron stove', rect: [680, 230, 220, 210], walk: { x: 700, y: 466 },
+        look: state.items.ladle.where === 'home' ? 'Supper is being stirred properly at last. It smells like an apology accepted.' : 'Supper simmering, with nothing long enough to stir it.',
+      },
+      { id: 'teapot', kind: 'thing', label: 'Brown teapot', rect: [386, 366, 54, 34], walk: { x: 412, y: 466 }, look: state.flags.boarded ? 'Still warm.' : "Hessa's brown teapot. The one thing in Saltmarrow that nobody would miss." },
       { id: 'window', kind: 'thing', label: 'Kitchen window', rect: [86, 86, 110, 126], walk: { x: 140, y: 456 }, look: "Dusk on the harbour. Odo's ferry is still a dark shape by the quay." },
-      { id: 'pans', kind: 'thing', label: 'Copper pans', rect: [490, 110, 170, 110], walk: { x: 560, y: 456 }, look: 'Pans for everything. Ladle for nothing.' },
+      { id: 'pans', kind: 'thing', label: 'Copper pans', rect: [490, 110, 170, 110], walk: { x: 560, y: 456 }, look: state.items.ladle.where === 'home' ? 'Pans for everything, and the ladle back in the middle of them like a queen.' : 'Pans for everything. Ladle for nothing.' },
       { id: 'shelf', kind: 'thing', label: 'Pantry shelf', rect: [170, 280, 210, 24], walk: { x: 270, y: 460 }, look: 'Pickles, flour, salt, and one jar of lamp oil.' },
       { id: 'loftstair', kind: 'exit', label: '← Up to the net loft', rect: [0, 200, 74, 290], walk: { x: 44, y: 474 }, to: 'loft', entry: 900 },
       { id: 'door', kind: 'exit', label: 'Down to the quay →', rect: [930, 200, 86, 250], walk: { x: 954, y: 474 }, to: 'quay', entry: 396 },

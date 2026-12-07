@@ -37,6 +37,11 @@ export const office = {
     return [
       { id: 'chart', kind: 'thing', label: 'Chart of the bay', rect: [300, 76, 280, 180], walk: { x: 440, y: 460 }, look: "Every rock between here and Farrow Isle, inked in Bram's hand. The ferry lane is a dotted line in red." },
       { id: 'officewindow', kind: 'thing', label: 'Harbour window', rect: [780, 90, 140, 160], walk: { x: 840, y: 460 }, look: 'Masts against the dusk. The Patience is the one with the lamp still dark.' },
+      {
+        id: 'postledger', kind: 'thing', label: 'Post ledgers', rect: [376, 348, 74, 32], walk: { x: 420, y: 466 },
+        look: state.flags.letterSealed ? "Bram has written my letter in: 'One. Sealed. For Farrow Isle.'" : 'Every letter that crossed this year, in Bram\'s square hand. Nothing since Monday.',
+      },
+      { id: 'umbrellas', kind: 'thing', label: 'Umbrella stand', rect: [66, 330, 66, 82], walk: { x: 110, y: 466 }, look: 'Umbrellas nobody came back for. Bram keeps them anyway. He hates a gap as much as Odo does.' },
       { id: 'baro', kind: 'thing', label: 'Barometer', rect: [652, 120, 56, 64], walk: { x: 680, y: 460 }, look: 'Fair, says the needle. Fair enough for one last crossing.' },
       {
         id: 'stamppad', kind: 'thing', label: 'Stamp pad', verbLabel: 'Use the stamp pad', rect: [560, 360, 48, 24], walk: { x: 600, y: 470 },

@@ -30,11 +30,22 @@ export const shop = {
     g.fillStyle = '#e0b850';
     g.fill();
   },
-  things() {
+  things(state) {
     return [
       { id: 'clocks', kind: 'thing', label: 'Wall of clocks', rect: [70, 70, 620, 130], walk: { x: 400, y: 456 }, look: 'Forty clocks, forty opinions. Not one of them says nine.' },
       { id: 'window', kind: 'thing', label: 'Shop window', rect: [730, 90, 150, 150], walk: { x: 800, y: 456 }, look: 'The lamps of Saltmarrow coming on, one by one.' },
-      { id: 'tall', kind: 'thing', label: 'Grandfather clock', rect: [904, 110, 76, 330], walk: { x: 880, y: 470 }, look: 'Stopped at eight, like the tower. Wren says it sulks in sympathy.' },
+      {
+        id: 'tall', kind: 'thing', label: 'Grandfather clock', rect: [904, 110, 76, 330], walk: { x: 880, y: 470 },
+        look: state.clock.running ? `Ticking again, in step with the tower. ${state.clock.actsLeft} acts to nine.` : 'Stopped at eight, like the tower. Wren says it sulks in sympathy.',
+      },
+      {
+        id: 'benchlamp', kind: 'thing', label: "Wren's lamp", rect: [560, 300, 80, 60], walk: { x: 600, y: 466 },
+        look: state.items.specs.where === 'owner' ? 'Wren is working by her lamp again, nose an inch from a spring.' : "A lamp burning for a woman who can't see what it lights.",
+      },
+      {
+        id: 'hookboard', kind: 'thing', label: 'Hook board', rect: [250, 214, 100, 20], walk: { x: 300, y: 462 },
+        look: state.items.key.where === 'home' ? 'One brass hook, one brass key. Wren can see it from her bench.' : state.items.key.lent ? 'An empty hook. Lent, not lost: it goes back before nine.' : "An empty hook where the winding key was. Wren keeps glancing at it.",
+      },
       { id: 'bench', kind: 'thing', label: 'Workbench', rect: [380, 360, 400, 60], walk: { x: 520, y: 460 }, look: 'Springs, pins and a half-painted cuckoo. Wren works by the lamp.' },
       { id: 'arch', kind: 'exit', label: '← Bell tower stair', rect: [10, 196, 80, 250], walk: { x: 70, y: 474 }, to: 'tower', entry: 880 },
       { id: 'east', kind: 'exit', label: 'To the quay →', rect: [988, 220, 36, 280], walk: { x: 954, y: 474 }, to: 'quay', entry: 110 },
