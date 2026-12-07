@@ -73,7 +73,7 @@ function toKitchen(seed) {
 
 // The light-fingered evening: Mags lifts Wren's key in front of her, frees the clock, earns the oil,
 // lights the lantern, and Odo still refuses her at the gangplank because Wren misses her key.
-function lightFingered(seed) {
+function lightFingered(seed, hoard = false) {
   const s = createGameState(seed);
   s.mode = 'play';
   talkOdo(s);
@@ -85,6 +85,10 @@ function lightFingered(seed) {
   at(s, 600);
   openClockCase(s);
   takeItem(s, 'ladle');
+  if (hoard) {
+    takeItem(s, 'whistle');
+    s.dialogue = null;
+  }
   goScene(s, 'shop', 110);
   goScene(s, 'quay', 110);
   goScene(s, 'kitchen', 880);
@@ -118,6 +122,14 @@ function sealRun(s) {
 const SHOTS = {
   cover(seed) {
     const s = lightFingered(seed);
+    at(s, 630, 1);
+    tryBoarding(s);
+    s.reveal = true;
+    s.mouse = { x: 944, y: 446 };
+    return s;
+  },
+  coverHoard(seed) {
+    const s = lightFingered(seed, true);
     at(s, 630, 1);
     tryBoarding(s);
     s.reveal = true;
