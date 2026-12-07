@@ -22,6 +22,7 @@ export function memoryLine(e) {
     case 'met': return 'Met you on the quay.';
     case 'lit-lantern': return 'You lit my lantern.';
     case 'boarded': return 'Ferried you to Farrow Isle.';
+    case 'refused': return `Turned you away: ${nameOf(it.owner)} missed the ${thing}.`;
     default: return '';
   }
 }

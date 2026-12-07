@@ -1,4 +1,4 @@
-import { SCENE, STRIP, inRect } from '../core/layout.js';
+import { SCENE, STRIP, TALK, inRect } from '../core/layout.js';
 import { toStage } from '../core/canvas-stage.js';
 import { ITEMS } from '../items/item-catalog.js';
 import { advance, choose, choicesShowing, say } from '../dialogue/dialogue-runner.js';
@@ -37,11 +37,13 @@ function leftClick(game, g, s, p) {
   if (s.mode === 'ledger') { s.mode = 'play'; return; }
   if (s.end) return;
   if (s.dialogue) {
+    // Choices answer on their chips; the speech band reads on; a click anywhere else ends the talk and acts at once.
     if (choicesShowing(s.dialogue)) {
       const hit = choiceChipRects(g, s).find((r) => p.x >= r.x && p.x < r.x + r.w && p.y >= r.y && p.y < r.y + r.h);
       if (hit) return choose(s, hit.i);
-      s.dialogue = null;
-    } else return advance(s);
+    } else if (inRect(TALK, p.x, p.y)) return advance(s);
+    if (inRect(TALK, p.x, p.y)) return;
+    s.dialogue = null;
   }
   if (inRect(STRIP, p.x, p.y)) {
     const id = slotAt(s, p.x, p.y);

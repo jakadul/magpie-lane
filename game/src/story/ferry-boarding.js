@@ -15,10 +15,8 @@ export function tryBoarding(state) {
   const blockers = [...owedItems(state), ...openGaps(state)];
   if (blockers.length) {
     const it = ITEMS[blockers[0]];
-    say(state, 'odo', [
-      `Word travels on the quay. ${nameOf(it.owner)} is missing ${it.article}.`,
-      "I don't carry gaps across the water. Mend it, then come aboard.",
-    ]);
+    remember(state, 'odo', { type: 'refused', item: blockers[0] });
+    say(state, 'odo', `${nameOf(it.owner)} is missing ${it.article}, and word travels on the quay. I don't carry gaps across the water.`);
     return false;
   }
   if (!state.clock.running) {
