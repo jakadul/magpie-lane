@@ -6,7 +6,8 @@ import { font } from './text-kit.js';
 import { fillRound } from '../paint/brush-kit.js';
 
 // Hold Tab: every hotspot in the scene shows a marker, its name, and a glyph for what a click does
-// (eye: look, claw: take, bubble: talk, cog: use, arrow: go). Labels step aside so none hides another.
+// (eye: look, claw: take, bubble: talk, cog: use, arrow: go). Scenery you can only look at stays unlabelled
+// (a spark marks it once its words have changed), so the scene stays the picture. Labels step aside so none hides another.
 const COLORS = { item: '#ffd27a', npc: '#9ad8e8', exit: '#8fe0b0', thing: '#e8dcc8', gap: '#ff9a70' };
 
 export function drawHotspotReveal(g, state, skip = null) {
@@ -18,6 +19,10 @@ export function drawHotspotReveal(g, state, skip = null) {
     const cx = x + w / 2;
     let cy = hs.kind === 'npc' ? y + 10 : y + h / 2;
     if (hs.kind === 'exit') cy = Math.max(y + 30, Math.min(y + h - 30, 330));
+    if (lookOnly(hs)) {
+      if (hasChanged(state, hs)) drawSpark(g, cx, cy);
+      continue;
+    }
     const col = COLORS[hs.kind] || '#fff';
     g.beginPath();
     g.arc(cx, cy, 6, 0, Math.PI * 2);
@@ -50,4 +55,18 @@ export function drawHotspotReveal(g, state, skip = null) {
 
 function overlaps(r, x, y, w, h) {
   return x < r.x + r.w + 4 && x + w + 4 > r.x && y < r.y + r.h + 2 && y + h + 2 > r.y;
+}
+
+function lookOnly(hs) {
+  return hs.kind === 'thing' && !hs.operate && !hs.onItem;
+}
+
+function drawSpark(g, x, y) {
+  g.font = font(14, 'bold');
+  g.textAlign = 'center';
+  g.lineWidth = 3;
+  g.strokeStyle = '#1a1020';
+  g.strokeText('✦', x, y);
+  g.fillStyle = '#ffe08a';
+  g.fillText('✦', x, y);
 }

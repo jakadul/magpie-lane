@@ -49,10 +49,10 @@ export function renderFrame(g, state) {
     g.fillRect(SCENE.x, SCENE.y, SCENE.w, SCENE.h);
   }
   g.restore();
-  if (state.mode === 'play') drawMemoryPanel(g, state);
+  if (state.mode === 'play' && state.showMemory) drawMemoryPanel(g, state);
   drawToasts(g, state);
   drawTopHud(g, state);
-  drawStatsBar(g, state);
+  if (state.mode === 'ledger' || state.mode === 'map') drawStatsBar(g, state);
   drawDialogueBox(g, state, t);
   drawInventoryStrip(g, state);
   drawStripButtons(g, state);
