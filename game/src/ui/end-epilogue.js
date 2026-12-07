@@ -76,6 +76,7 @@ function card(g, state, who, x, y, t) {
 
 function timeline(g, state) {
   const acts = state.acts.slice(-14);
+  if (!acts.length) return;
   g.font = font(13, 'bold');
   g.fillStyle = '#ffb88a';
   g.textAlign = 'left';
