@@ -28,6 +28,7 @@ function goScene(s, to, entry) {
 }
 
 // Screenshots are real states of the game, reached by playing the evening with the same functions a click calls.
+// Where the courier crossed town to get there, the ribbons from the last room have long faded (s.toasts = []).
 function at(s, x, face = 1) {
   s.player.x = s.player.tx = x;
   s.player.facing = face;
@@ -124,6 +125,7 @@ const SHOTS = {
     const s = lightFingered(seed);
     at(s, 630, 1);
     tryBoarding(s);
+    s.toasts = [];
     s.reveal = true;
     s.mouse = { x: 944, y: 446 };
     return s;
@@ -148,6 +150,7 @@ const SHOTS = {
     const s = toTower(seed);
     at(s, 520, 1);
     talkPim(s);
+    s.toasts = [];
     s.mouse = { x: 654, y: 360 };
     return s;
   },

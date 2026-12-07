@@ -8,65 +8,108 @@ import { memoryShort } from '../memory/memory-lines.js';
 import { font, SERIF, wrapLines } from './text-kit.js';
 import { fillRound, vgrad } from '../paint/brush-kit.js';
 
-// The speech band under the scene: who speaks, their face, their line. Choices rise above it as chips.
+// While someone speaks, their words hang over the scene in a parchment speech panel with their face and
+// what they remember about Mags; the band under the scene keeps Mags's own thought about what comes next.
+export const SPEECH = { x: 112, y: 48, w: 800, face: 34, lineH: 25 };
+
+export function speechRect(g, state) {
+  const d = state.dialogue;
+  if (!d) return null;
+  // With the who-remembers panel folded out on the left, the speech panel moves over to clear it.
+  const shift = state.mode === 'play' && state.showMemory ? 190 : 0;
+  const w = shift ? SPEECH.w - shift + 100 : SPEECH.w;
+  g.font = font(20, '', SERIF);
+  const lines = wrapLines(g, `“${d.lines[d.i]}”`, w - 160).slice(0, 4);
+  const h = Math.max(96, 46 + lines.length * SPEECH.lineH + 14);
+  return { x: SPEECH.x + shift, y: SPEECH.y, w, h, lines };
+}
+
 export function drawDialogueBox(g, state, t) {
   g.fillStyle = vgrad(g, TALK.y, TALK.y + TALK.h, ['#2a1f33', '#1d1626']);
   g.fillRect(TALK.x, TALK.y, TALK.w, TALK.h);
   const d = state.dialogue;
-  if (!d) {
-    drawPortrait(g, 'mags', 38, TALK.y + 31, 24, state, t);
-    g.textAlign = 'left';
-    g.font = font(13, 'bold');
-    g.fillStyle = '#8fd6e2';
-    g.fillText('MAGS THINKS', 74, TALK.y + 22);
-    g.font = font(17, 'italic', SERIF);
-    g.fillStyle = '#d8cce6';
-    g.fillText(objectiveLine(state), 74, TALK.y + 46);
-    return;
-  }
-  const who = d.speaker;
-  const color = who === 'mags' ? MAGS.color : TOWNSFOLK[who].color;
-  drawPortrait(g, who, 38, TALK.y + 31, 24, state, t);
+  drawPortrait(g, 'mags', 38, TALK.y + 31, 24, state, t);
   g.textAlign = 'left';
   g.font = font(13, 'bold');
-  g.fillStyle = color;
+  g.fillStyle = '#8fd6e2';
+  g.fillText('MAGS THINKS', 74, TALK.y + 22);
+  g.font = font(17, 'italic', SERIF);
+  g.fillStyle = '#d8cce6';
+  g.fillText(objectiveLine(state), 74, TALK.y + 46);
+  if (!d) return;
+  drawSpeech(g, state, t, speechRect(g, state));
+  if (choicesShowing(d)) drawChoiceChips(g, state);
+}
+
+function drawSpeech(g, state, t, r) {
+  const d = state.dialogue;
+  const who = d.speaker;
+  const color = who === 'mags' ? MAGS.color : TOWNSFOLK[who].color;
+  g.save();
+  g.shadowColor = 'rgba(10,6,18,0.55)';
+  g.shadowBlur = 14;
+  g.shadowOffsetY = 4;
+  fillRound(g, r.x, r.y, r.w, r.h, 14, '#f6ead2');
+  g.restore();
+  fillRound(g, r.x, r.y, r.w, r.h, 14, '#f6ead2');
+  g.lineWidth = 3;
+  g.strokeStyle = color;
+  g.stroke();
+  const cx = r.x + 16 + SPEECH.face;
+  const cy = r.y + 14 + SPEECH.face;
+  drawPortrait(g, who, cx, cy, SPEECH.face, state, t);
+  g.beginPath();
+  g.arc(cx, cy, SPEECH.face, 0, Math.PI * 2);
+  g.lineWidth = 3;
+  g.strokeStyle = color;
+  g.stroke();
+  const tx = r.x + 32 + SPEECH.face * 2;
+  g.textAlign = 'left';
+  g.font = font(15, 'bold');
+  g.fillStyle = shade(color);
   const title = who === 'mags' ? '' : ` ${TOWNSFOLK[who].title}`;
   const nameLine = `${nameOf(who).toUpperCase()}${title.toUpperCase()}`;
-  g.fillText(nameLine, 74, TALK.y + 19);
-  const nameEnd = 74 + g.measureText(nameLine).width;
-  g.font = font(17, '', SERIF);
-  g.fillStyle = '#f6ecd8';
-  const lines = wrapLines(g, `“${d.lines[d.i]}”`, 900);
-  lines.slice(0, 2).forEach((l, i) => g.fillText(l, 74, TALK.y + 39 + i * 19));
+  g.fillText(nameLine, tx, r.y + 28);
+  const nameEnd = tx + g.measureText(nameLine).width;
+  if (who !== 'mags') drawRemembersChip(g, state, who, color, nameEnd + 14, r.y + 11, r.x + r.w - 14);
+  g.font = font(20, '', SERIF);
+  g.fillStyle = '#2a1f33';
+  r.lines.forEach((l, i) => g.fillText(l, tx, r.y + 58 + i * SPEECH.lineH));
   if (!choicesShowing(d)) {
-    g.font = font(12, 'bold');
-    g.fillStyle = 'rgba(244,230,200,0.6)';
+    g.font = font(13, 'bold');
+    g.fillStyle = 'rgba(42,31,51,0.55)';
     g.textAlign = 'right';
-    g.fillText('click ▸', 1010, TALK.y + 56);
+    g.fillText('click ▸', r.x + r.w - 16, r.y + r.h - 12);
   }
-  if (choicesShowing(d)) drawChoiceChips(g, state);
-  if (who !== 'mags') drawRemembersChip(g, state, who, color, nameEnd + 14);
+}
+
+// Townsfolk colours are bright for a dark band; on parchment the name needs the same hue, darker.
+function shade(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const k = 0.55;
+  const c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.round(v * k));
+  return `rgb(${c.join(',')})`;
 }
 
 // While someone speaks, a chip beside their name says what they remember about Mags right now.
-function drawRemembersChip(g, state, who, color, x) {
+function drawRemembersChip(g, state, who, color, x, y, maxX) {
   const e = [...memoriesOf(state, who)].reverse().find((m) => m.type !== 'met' && memoryShort(m));
   if (!e) return;
-  const text = `${nameOf(who).toUpperCase()} REMEMBERS: ${memoryShort(e)}`;
-  g.font = font(12, 'bold');
-  const w = g.measureText(text).width + 34;
-  const y = TALK.y + 3;
-  fillRound(g, x, y, w, 22, 11, 'rgba(22,14,30,0.92)');
+  let text = `${nameOf(who).toUpperCase()} REMEMBERS: ${memoryShort(e)}`;
+  g.font = font(14, 'bold');
+  while (g.measureText(text).width + 36 > maxX - x && text.length > 20) text = `${text.slice(0, -2).trimEnd()}…`;
+  const w = g.measureText(text).width + 36;
+  fillRound(g, x, y, w, 26, 13, '#2a1f33');
   g.lineWidth = 1.5;
   g.strokeStyle = color;
   g.stroke();
   g.beginPath();
-  g.arc(x + 13, y + 11, 5, 0, Math.PI * 2);
+  g.arc(x + 13, y + 13, 5, 0, Math.PI * 2);
   g.fillStyle = color;
   g.fill();
   g.fillStyle = '#f4e6c8';
   g.textAlign = 'left';
-  g.fillText(text, x + 24, y + 15);
+  g.fillText(text, x + 26, y + 18);
 }
 
 export function choiceChipRects(g, state) {
