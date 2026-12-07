@@ -20,6 +20,24 @@ export function drawCursor(g, state, intent) {
   g.restore();
 }
 
+// The same glyphs, small, inside hotspot labels: the label says what a click will do before you hover.
+const GLYPH_CENTRE = { take: [0, 10], talk: [13, 10], look: [12, 10], operate: [12, 12], exit: [12, 10] };
+
+export function drawVerbGlyph(g, verb, x, y, scale = 0.5) {
+  const [cx, cy] = GLYPH_CENTRE[verb] || [8, 12];
+  g.save();
+  g.translate(x, y);
+  g.scale(scale, scale);
+  g.translate(-cx, -cy);
+  if (verb === 'take') claw(g);
+  else if (verb === 'talk') bubble(g);
+  else if (verb === 'look') eye(g);
+  else if (verb === 'operate') cog(g);
+  else if (verb === 'exit') exitArrow(g);
+  else arrow(g, false);
+  g.restore();
+}
+
 function outline(g) {
   g.lineWidth = 2;
   g.strokeStyle = '#1a1020';

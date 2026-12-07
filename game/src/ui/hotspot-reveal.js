@@ -1,14 +1,18 @@
 import { hotspotsFor } from '../scenes/scene-hotspots.js';
+import { verbFor } from '../verbs/smart-verb.js';
+import { drawVerbGlyph } from '../verbs/cursor-glyphs.js';
 import { font } from './text-kit.js';
 import { fillRound } from '../paint/brush-kit.js';
 
-// Hold Tab: every usable thing in the scene shows a marker and its name. No pixel hunting.
+// Hold Tab: every hotspot in the scene shows a marker, its name, and a glyph for what a click does
+// (eye: look, claw: take, bubble: talk, cog: use, arrow: go). Labels step aside so none hides another.
 const COLORS = { item: '#ffd27a', npc: '#9ad8e8', exit: '#8fe0b0', thing: '#e8dcc8', gap: '#ff9a70' };
 
 export function drawHotspotReveal(g, state, skip = null) {
+  const placed = [];
   for (const hs of hotspotsFor(state)) {
     if (hs === skip || (skip && hs.id === skip.id)) continue;
-    if (hs.kind === 'gap' || (hs.kind === 'thing' && !hs.onItem && !hs.operate)) continue;
+    if (hs.kind === 'gap') continue;
     const [x, y, w, h] = hs.rect;
     const cx = x + w / 2;
     let cy = hs.kind === 'npc' ? y + 10 : y + h / 2;
@@ -22,15 +26,22 @@ export function drawHotspotReveal(g, state, skip = null) {
     g.strokeStyle = '#1a1020';
     g.stroke();
     g.font = font(13, 'bold');
-    const tw = g.measureText(hs.label).width + 14;
-    let tx = cx - tw / 2;
-    tx = Math.max(6, Math.min(1018 - tw, tx));
-    fillRound(g, tx, cy - 30, tw, 20, 10, 'rgba(22,14,30,0.86)');
+    const tw = g.measureText(hs.label).width + 34;
+    let tx = Math.max(6, Math.min(1018 - tw, cx - tw / 2));
+    let ty = cy - 30;
+    for (let tries = 0; tries < 6 && placed.some((r) => overlaps(r, tx, ty, tw, 20)); tries++) ty -= 22;
+    placed.push({ x: tx, y: ty, w: tw, h: 20 });
+    fillRound(g, tx, ty, tw, 20, 10, 'rgba(22,14,30,0.88)');
     g.strokeStyle = col;
     g.lineWidth = 1.5;
     g.stroke();
+    drawVerbGlyph(g, verbFor(state, hs).verb, tx + 13, ty + 10, 0.5);
     g.fillStyle = col;
     g.textAlign = 'left';
-    g.fillText(hs.label, tx + 7, cy - 15);
+    g.fillText(hs.label, tx + 26, ty + 15);
   }
+}
+
+function overlaps(r, x, y, w, h) {
+  return x < r.x + r.w + 4 && x + w + 4 > r.x && y < r.y + r.h + 2 && y + h + 2 > r.y;
 }

@@ -3,6 +3,8 @@ import { choicesShowing } from '../dialogue/dialogue-runner.js';
 import { nameOf, TOWNSFOLK, MAGS } from '../actors/townsfolk.js';
 import { drawPortrait } from '../actors/portrait.js';
 import { objectiveLine } from '../story/objective-line.js';
+import { memoriesOf } from '../memory/npc-memory.js';
+import { memoryShort } from '../memory/memory-lines.js';
 import { font, SERIF, wrapLines } from './text-kit.js';
 import { fillRound, vgrad } from '../paint/brush-kit.js';
 
@@ -41,6 +43,29 @@ export function drawDialogueBox(g, state, t) {
     g.fillText('click ▸', 1010, TALK.y + 56);
   }
   if (choicesShowing(d)) drawChoiceChips(g, state);
+  if (who !== 'mags') drawRemembersChip(g, state, who, color);
+}
+
+// While someone speaks, a chip on the speech band says what they remember about Mags right now.
+function drawRemembersChip(g, state, who, color) {
+  const e = [...memoriesOf(state, who)].reverse().find((m) => m.type !== 'met' && memoryShort(m));
+  if (!e) return;
+  const text = `${nameOf(who).toUpperCase()} REMEMBERS: ${memoryShort(e)}`;
+  g.font = font(12, 'bold');
+  const w = g.measureText(text).width + 34;
+  const x = 1014 - w;
+  const y = TALK.y + 3;
+  fillRound(g, x, y, w, 22, 11, 'rgba(22,14,30,0.92)');
+  g.lineWidth = 1.5;
+  g.strokeStyle = color;
+  g.stroke();
+  g.beginPath();
+  g.arc(x + 13, y + 11, 5, 0, Math.PI * 2);
+  g.fillStyle = color;
+  g.fill();
+  g.fillStyle = '#f4e6c8';
+  g.textAlign = 'left';
+  g.fillText(text, x + 24, y + 15);
 }
 
 export function choiceChipRects(g, state) {
