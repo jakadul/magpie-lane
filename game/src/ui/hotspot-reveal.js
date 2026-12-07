@@ -31,25 +31,25 @@ export function drawHotspotReveal(g, state, skip = null) {
     g.lineWidth = 2;
     g.strokeStyle = '#1a1020';
     g.stroke();
-    g.font = font(13, 'bold');
+    g.font = font(15, 'bold');
     const label = hasChanged(state, hs) ? `${hs.label} ✦` : hs.label;
     const tw = g.measureText(label).width + 34;
     let tx = Math.max(6, Math.min(1018 - tw, cx - tw / 2));
     const base = cy - 30;
     let ty = base;
-    for (const dy of [0, -22, 22, -44, 44, -66, 66]) {
+    for (const dy of [0, -24, 24, -48, 48, -72, 72]) {
       ty = base + dy;
-      if (!placed.some((r) => overlaps(r, tx, ty, tw, 20))) break;
+      if (!placed.some((r) => overlaps(r, tx, ty, tw, 22))) break;
     }
-    placed.push({ x: tx, y: ty, w: tw, h: 20 });
-    fillRound(g, tx, ty, tw, 20, 10, 'rgba(22,14,30,0.88)');
+    placed.push({ x: tx, y: ty, w: tw, h: 22 });
+    fillRound(g, tx, ty, tw, 22, 11, 'rgba(22,14,30,0.9)');
     g.strokeStyle = col;
     g.lineWidth = 1.5;
     g.stroke();
-    drawVerbGlyph(g, verbFor(state, hs).verb, tx + 13, ty + 10, 0.5);
+    drawVerbGlyph(g, verbFor(state, hs).verb, tx + 13, ty + 11, 0.5);
     g.fillStyle = col;
     g.textAlign = 'left';
-    g.fillText(label, tx + 26, ty + 15);
+    g.fillText(label, tx + 26, ty + 16);
   }
 }
 

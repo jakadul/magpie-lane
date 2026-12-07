@@ -33,9 +33,9 @@ export function drawStripButtons(g, state) {
     g.stroke();
     icon(g, b.id, r.x + 28, r.y + 31);
     g.textAlign = 'left';
-    g.font = font(13, 'bold');
+    g.font = font(12, 'bold');
     g.fillStyle = '#f4e6c8';
-    g.fillText(b.label, r.x + 52, r.y + 28);
+    g.fillText(b.label, r.x + 50, r.y + 28);
     g.font = font(11, 'bold');
     g.fillStyle = 'rgba(232,210,168,0.7)';
     g.fillText(`key ${b.key}`, r.x + 52, r.y + 45);

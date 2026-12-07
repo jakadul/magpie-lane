@@ -25,20 +25,23 @@ export function drawTopHud(g, state) {
   g.fillStyle = '#cfc4dc';
   g.fillText(sceneOf(state.scene).title.toUpperCase(), place, 26);
   const gaps = openGaps(state).length;
-  pill(g, 704, 'BELL', clockWords(state), state.clock.running && !state.clock.rung ? '#e0b040' : '#8a7aa0');
-  pill(g, 880, 'GAPS', String(gaps), gaps ? '#e0603a' : '#3a9a6a');
+  g.font = font(16, 'bold');
+  const bellW = 66 + g.measureText(clockWords(state)).width;
+  const gapsX = 1014 - (66 + g.measureText(String(gaps)).width);
+  pill(g, gapsX - 12 - bellW, 'BELL', clockWords(state), state.clock.running && !state.clock.rung ? '#e0b040' : '#8a7aa0');
+  pill(g, gapsX, 'GAPS', String(gaps), gaps ? '#e0603a' : '#3a9a6a');
 }
 
 function pill(g, x, label, value, color) {
-  g.font = font(14, 'bold');
+  g.font = font(16, 'bold');
   const vw = g.measureText(value).width;
-  const w = 58 + vw;
-  fillRound(g, x, 7, w, 26, 13, 'rgba(255,255,255,0.08)');
-  fillRound(g, x, 7, 50, 26, 13, color);
+  const w = 66 + vw;
+  fillRound(g, x, 5, w, 30, 15, 'rgba(255,255,255,0.12)');
+  fillRound(g, x, 5, 58, 30, 15, color);
   g.fillStyle = '#1a1020';
   g.textAlign = 'center';
-  g.fillText(label, x + 25, 25);
-  g.fillStyle = '#f4e6c8';
+  g.fillText(label, x + 29, 26);
+  g.fillStyle = '#fff6e6';
   g.textAlign = 'left';
-  g.fillText(value, x + 56, 25);
+  g.fillText(value, x + 64, 26);
 }

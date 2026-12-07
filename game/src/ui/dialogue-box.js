@@ -31,7 +31,9 @@ export function drawDialogueBox(g, state, t) {
   g.font = font(13, 'bold');
   g.fillStyle = color;
   const title = who === 'mags' ? '' : ` ${TOWNSFOLK[who].title}`;
-  g.fillText(`${nameOf(who).toUpperCase()}${title.toUpperCase()}`, 74, TALK.y + 19);
+  const nameLine = `${nameOf(who).toUpperCase()}${title.toUpperCase()}`;
+  g.fillText(nameLine, 74, TALK.y + 19);
+  const nameEnd = 74 + g.measureText(nameLine).width;
   g.font = font(17, '', SERIF);
   g.fillStyle = '#f6ecd8';
   const lines = wrapLines(g, `“${d.lines[d.i]}”`, 900);
@@ -43,17 +45,16 @@ export function drawDialogueBox(g, state, t) {
     g.fillText('click ▸', 1010, TALK.y + 56);
   }
   if (choicesShowing(d)) drawChoiceChips(g, state);
-  if (who !== 'mags') drawRemembersChip(g, state, who, color);
+  if (who !== 'mags') drawRemembersChip(g, state, who, color, nameEnd + 14);
 }
 
-// While someone speaks, a chip on the speech band says what they remember about Mags right now.
-function drawRemembersChip(g, state, who, color) {
+// While someone speaks, a chip beside their name says what they remember about Mags right now.
+function drawRemembersChip(g, state, who, color, x) {
   const e = [...memoriesOf(state, who)].reverse().find((m) => m.type !== 'met' && memoryShort(m));
   if (!e) return;
   const text = `${nameOf(who).toUpperCase()} REMEMBERS: ${memoryShort(e)}`;
   g.font = font(12, 'bold');
   const w = g.measureText(text).width + 34;
-  const x = 1014 - w;
   const y = TALK.y + 3;
   fillRound(g, x, y, w, 22, 11, 'rgba(22,14,30,0.92)');
   g.lineWidth = 1.5;
