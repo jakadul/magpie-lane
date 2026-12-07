@@ -11,8 +11,10 @@ export function drawMags(g, x, y, s, face, phase, t, walking, lightSide = 1) {
   const sw = walking ? Math.sin(phase) * 12 : 0;
   const bob = walking ? Math.abs(Math.sin(phase)) * 3 : Math.sin(t * 2) * 1;
   g.translate(0, -bob);
-  body(g, [-12, -72, -66, -26, -76, -14, -54, -24, -6, -54], '#100e16');
-  body(g, [-28, -50, -68, -20, -62, -18, -24, -42], '#2b8a9a');
+  // the magpie tail: a long wedge of black coat-tail feathers with a teal sheen, fanned behind
+  body(g, [-14, -76, -52, -40, -62, -30, -58, -22, -44, -30, -36, -26, -8, -52], '#100e16');
+  body(g, [-22, -60, -50, -38, -54, -32, -40, -36, -20, -50], '#2b8a9a');
+  body(g, [-30, -48, -56, -28, -50, -26, -28, -42], '#1e5f6e');
   limb(g, -5, -54, -5 + sw, -4, 8, '#1a1622');
   limb(g, 6, -54, 6 - sw, -4, 8, '#231c2e');
   oval(g, -5 + sw + 3, -3, 8, 4, '#2a1a14');
