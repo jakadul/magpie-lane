@@ -7,7 +7,7 @@ import { trustOf } from '../memory/trust-from-memory.js';
 import { font } from './text-kit.js';
 import { fillRound } from '../paint/brush-kit.js';
 
-// "Saltmarrow remembers": one row per townsperson, always in the corner of the scene. A gap they feel comes
+// "Saltmarrow remembers": one row per townsperson, open in the corner of the scene unless R folds it away. A gap they feel comes
 // first; otherwise the last thing they saw you do; a heart, a warning or a question mark says how it sits.
 export const PANEL = { x: 8, y: 66, w: 286, row: 19 };
 

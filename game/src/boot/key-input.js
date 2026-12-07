@@ -3,7 +3,7 @@ import { selectItem } from '../inventory/satchel.js';
 import { startEvening, pressButton } from './pointer-input.js';
 import { STRIP_BUTTONS } from '../ui/strip-buttons.js';
 
-// Keyboard: Tab shows every hotspot while held, R folds out who remembers what, L/J opens the memory journal, M the map, H a hint, 1-6 pick a choice or a satchel item,
+// Keyboard: Tab shows every hotspot while held, R folds the who-remembers panel away and back, L/J opens the memory journal, M the map, H a hint, 1-6 pick a choice or a satchel item,
 // Space/Enter read on, Esc puts things away.
 export function bindKeys(game) {
   window.addEventListener('keydown', (e) => {

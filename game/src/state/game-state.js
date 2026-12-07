@@ -36,6 +36,7 @@ export function createGameState(seed = 7) {
     hints: 0,
     mouse: { x: 512, y: 300 },
     reveal: false,
+    showMemory: true,
     fade: 0,
     time: 0,
     endTimer: 0,

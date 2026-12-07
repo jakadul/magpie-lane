@@ -10,7 +10,7 @@ import { fillRound, vgrad } from '../paint/brush-kit.js';
 
 // While someone speaks, their words hang over the scene in a parchment speech panel with their face and
 // what they remember about Mags; the band under the scene keeps Mags's own thought about what comes next.
-export const SPEECH = { x: 112, y: 48, w: 800, face: 34, lineH: 25 };
+export const SPEECH = { x: 112, y: 68, w: 800, face: 34, lineH: 25 };
 
 export function speechRect(g, state) {
   const d = state.dialogue;
