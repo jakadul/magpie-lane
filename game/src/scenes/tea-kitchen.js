@@ -1,6 +1,9 @@
 import { plankWall } from '../paint/timber-and-stone.js';
 import { poly, fillRound, line, oval, vgrad } from '../paint/brush-kit.js';
 import { lightPool } from '../paint/light-pool.js';
+import { hearthFire } from '../paint/hearth-fire.js';
+import { duskSky } from '../paint/sky-wash.js';
+import { rimEdge } from '../paint/sunset-rim.js';
 
 // HESSA'S TEA KITCHEN: a roaring stove, the last jar of lamp oil, and an empty hook where the ladle should hang.
 export const kitchen = {
@@ -12,7 +15,7 @@ export const kitchen = {
     g.fillRect(0, 40, 1024, 372);
     for (let i = 0; i < 400; i++) oval(g, rng() * 1024, 40 + rng() * 372, 6 + rng() * 20, 3 + rng() * 6, `rgba(${rng() < 0.5 ? '255,220,170' : '40,20,10'},0.06)`);
     tiles(g);
-    nightWindow(g);
+    duskWindow(g, rng);
     shelf(g);
     panRail(g);
     ladleHook(g);
@@ -23,14 +26,14 @@ export const kitchen = {
   },
   drawLive(g, state, t) {
     const f = 0.8 + Math.sin(t * 11) * 0.08 + Math.sin(t * 5.3) * 0.06;
-    fillRound(g, 734, 364, 112, 44, 6, `rgba(255,${120 + Math.floor(f * 60)},40,1)`);
+    hearthFire(g, 730, 360, 120, 52, t);
     lightPool(g, 790, 390, 280, '#ff8a3a', 0.55 * f);
     for (let i = 0; i < 3; i++) oval(g, 750 + i * 14 + Math.sin(t * 2 + i) * 4, 270 - ((t * 30 + i * 20) % 60), 6, 4, 'rgba(240,230,220,0.25)');
   },
   things() {
     return [
       { id: 'stove', kind: 'thing', label: 'Iron stove', rect: [680, 230, 220, 210], walk: { x: 700, y: 466 }, look: 'Supper simmering, with nothing long enough to stir it.' },
-      { id: 'window', kind: 'thing', label: 'Kitchen window', rect: [86, 86, 110, 126], walk: { x: 140, y: 456 }, look: "Night on the harbour. Odo's ferry is a dark shape by the quay." },
+      { id: 'window', kind: 'thing', label: 'Kitchen window', rect: [86, 86, 110, 126], walk: { x: 140, y: 456 }, look: "Dusk on the harbour. Odo's ferry is still a dark shape by the quay." },
       { id: 'pans', kind: 'thing', label: 'Copper pans', rect: [490, 110, 170, 110], walk: { x: 560, y: 456 }, look: 'Pans for everything. Ladle for nothing.' },
       { id: 'shelf', kind: 'thing', label: 'Pantry shelf', rect: [170, 280, 210, 24], walk: { x: 270, y: 460 }, look: 'Pickles, flour, salt, and one jar of lamp oil.' },
       { id: 'door', kind: 'exit', label: 'Down to the quay →', rect: [930, 200, 86, 250], walk: { x: 954, y: 474 }, to: 'quay', entry: 396 },
@@ -42,12 +45,24 @@ function tiles(g) {
   for (let y = 230; y < 412; y += 22) for (let x = 660; x < 920; x += 22) fillRound(g, x + 1, y + 1, 20, 20, 2, (x + y) % 44 ? '#d8ccb0' : '#b8c8c0');
 }
 
-function nightWindow(g) {
+// The kitchen window shows the same dusk as the quay below, with the ferry's mast against it.
+function duskWindow(g, rng) {
   fillRound(g, 86, 86, 110, 126, 4, '#3a2416');
-  g.fillStyle = vgrad(g, 92, 206, ['#141a3a', '#2a2a50']);
-  g.fillRect(94, 94, 94, 110);
-  oval(g, 160, 118, 9, 9, '#efe8ff');
+  g.save();
+  g.beginPath();
+  g.rect(94, 94, 94, 110);
+  g.clip();
+  duskSky(g, 94, 94, 94, 110, rng);
+  g.fillStyle = '#2c2440';
+  g.fillRect(94, 178, 94, 26);
+  line(g, 170, 180, 170, 130, 2, '#1e1420');
+  poly(g, [171, 134, 184, 176, 171, 176], 'rgba(220,190,140,0.8)');
+  g.restore();
   line(g, 141, 92, 141, 206, 5, '#3a2416');
+  line(g, 92, 150, 190, 150, 4, '#3a2416');
+  fillRound(g, 80, 208, 122, 10, 2, '#5a3a22');
+  fillRound(g, 96, 192, 18, 16, 4, '#5a8a4a');
+  oval(g, 105, 190, 12, 8, '#6aa050');
 }
 
 function shelf(g) {
@@ -89,9 +104,29 @@ function door(g) {
 }
 
 function table(g) {
-  fillRound(g, 300, 400, 230, 22, 4, '#6a4428');
+  fillRound(g, 300, 400, 230, 22, 4, '#7a5030');
+  rimEdge(g, 302, 400, 528, 400, 2, 0.55);
   line(g, 318, 420, 318, 498, 8, '#4a2e1a');
   line(g, 512, 420, 512, 498, 8, '#4a2e1a');
   oval(g, 360, 396, 22, 6, '#e8e0d0');
   oval(g, 460, 396, 22, 6, '#e8e0d0');
+  teapot(g, 412, 398);
+  for (const cx of [360, 460]) {
+    fillRound(g, cx - 7, 382, 14, 12, 3, '#d8d0c0');
+    oval(g, cx, 383, 7, 2, '#8a5a30');
+  }
+}
+
+// Hessa's brown teapot, steam already rising: the one thing in the kitchen nobody misses.
+function teapot(g, x, y) {
+  oval(g, x, y - 14, 20, 15, '#6a3a22');
+  oval(g, x - 6, y - 20, 6, 4, 'rgba(255,210,160,0.35)');
+  poly(g, [x + 16, y - 16, x + 32, y - 26, x + 30, y - 22, x + 18, y - 10], '#6a3a22');
+  g.beginPath();
+  g.arc(x - 21, y - 14, 7, Math.PI * 0.5, Math.PI * 1.5);
+  g.lineWidth = 3;
+  g.strokeStyle = '#6a3a22';
+  g.stroke();
+  oval(g, x, y - 29, 8, 3, '#5a2e1a');
+  oval(g, x, y - 32, 3, 3, '#5a2e1a');
 }

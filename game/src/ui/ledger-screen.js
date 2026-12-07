@@ -3,7 +3,7 @@ import { ITEMS } from '../items/item-catalog.js';
 import { drawPortrait } from '../actors/portrait.js';
 import { memoriesOf } from '../memory/npc-memory.js';
 import { recentLines } from '../memory/memory-lines.js';
-import { gapsOf } from '../memory/gap-ledger.js';
+import { gapsOf, owedItems } from '../memory/gap-ledger.js';
 import { trustOf, trustWord } from '../memory/trust-from-memory.js';
 import { font, SERIF } from './text-kit.js';
 import { fillRound } from '../paint/brush-kit.js';
@@ -43,7 +43,11 @@ function card(g, state, who, x, y, t) {
   if (!lines.length) g.fillText('Has not met you yet.', x + 104, y + 78);
   lines.forEach((l, i) => g.fillText(`“${l}”`, x + 104, y + 78 + i * 22));
   const miss = gapsOf(state, who);
+  const owed = owedItems(state).filter((id) => ITEMS[id].owner === who);
   g.font = font(13, 'bold');
-  g.fillStyle = miss.length ? '#ff9a70' : '#8fe0b0';
-  g.fillText(miss.length ? `MISSES: ${miss.map((id) => ITEMS[id].short).join(', ')}` : 'MISSES NOTHING', x + 104, y + 174);
+  let text = 'MISSES NOTHING';
+  g.fillStyle = '#8fe0b0';
+  if (miss.length) { text = `MISSES: ${miss.map((id) => ITEMS[id].short).join(', ')}`; g.fillStyle = '#ff9a70'; }
+  else if (owed.length) { text = `LENT YOU: ${owed.map((id) => ITEMS[id].short).join(', ')} · BACK BY NINE`; g.fillStyle = '#8fd6e2'; }
+  g.fillText(text, x + 104, y + 174);
 }

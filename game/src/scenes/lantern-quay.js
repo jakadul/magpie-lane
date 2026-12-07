@@ -6,6 +6,8 @@ import { lightPool } from '../paint/light-pool.js';
 import { stoneCourses } from '../paint/timber-and-stone.js';
 import { lightLantern } from '../story/lantern-oil.js';
 import { tryBoarding } from '../story/ferry-boarding.js';
+import { paintFerry } from '../paint/ferry-patience.js';
+import { gulls, farSail, bollard } from '../paint/harbour-life.js';
 
 // LANTERN QUAY: the last ferry, a dry lantern, and Odo, who will not sail while anyone is missing anything.
 export const quay = {
@@ -14,17 +16,20 @@ export const quay = {
   light: { x: 560, y: 240 },
   paint(g, rng) {
     duskSky(g, 0, 40, 1024, 252, rng);
+    gulls(g, rng);
     farIsland(g, 560, 292, 330, rng);
+    farSail(g, 470, 300);
     harbourWater(g, 0, 292, 1024, 124, rng, 770);
     townHill(g, -20, 470, 412, rng);
     teaHouse(g);
-    ferry(g);
+    paintFerry(g);
     stoneCourses(g, 0, 412, 1024, 88, rng, '#5a4a52');
     g.fillStyle = vgrad(g, 412, 500, ['rgba(255,190,140,0.25)', 'rgba(20,10,30,0.35)']);
     g.fillRect(0, 412, 1024, 88);
     line(g, 0, 413, 1024, 413, 3, '#c79a7a');
     netCrate(g);
     barrels(g);
+    bollard(g, 488, 446, 640, 352);
     lanternPost(g);
   },
   drawLive(g, state, t) {
@@ -67,23 +72,6 @@ function teaHouse(g) {
   g.font = 'bold 13px Georgia, serif';
   g.textAlign = 'center';
   g.fillText('TEA', 396, 310);
-}
-
-function ferry(g) {
-  line(g, 900, 350, 900, 110, 6, '#2a1a16');
-  poly(g, [904, 130, 980, 300, 904, 300], '#c9b48a');
-  poly(g, [904, 130, 940, 300, 904, 300], '#a8936c');
-  poly(g, [636, 344, 1000, 344, 976, 414, 664, 414], '#5a2a24');
-  poly(g, [636, 344, 1000, 344, 996, 356, 640, 356], '#8a4a32');
-  fillRound(g, 712, 292, 130, 54, 6, '#4a2c26');
-  fillRound(g, 728, 304, 30, 20, 3, '#ffc26a');
-  fillRound(g, 790, 304, 30, 20, 3, '#ffc26a');
-  g.fillStyle = '#e8c890';
-  g.font = 'bold 15px Georgia, serif';
-  g.textAlign = 'left';
-  g.fillText('PATIENCE', 820, 390);
-  poly(g, [686, 350, 728, 350, 732, 438, 676, 438], '#7a5a3a');
-  for (let y = 360; y < 436; y += 12) line(g, 682, y, 730, y, 2, 'rgba(30,15,10,0.5)');
 }
 
 function netCrate(g) {

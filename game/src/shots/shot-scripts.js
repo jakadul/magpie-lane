@@ -113,6 +113,8 @@ const SHOTS = {
   ledger(seed) {
     const s = toKitchen(seed);
     choose(s, 1);
+    s.dialogue = null;
+    s.toasts = [];
     s.mode = 'ledger';
     return s;
   },
@@ -126,6 +128,7 @@ const SHOTS = {
     lightLantern(s);
     tryBoarding(s);
     s.mode = 'end';
+    s.mouse = { x: 1010, y: 628 };
     return s;
   },
   title(seed) {
